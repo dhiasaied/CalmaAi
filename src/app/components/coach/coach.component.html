@@ -1,0 +1,168 @@
+<div class="coach-container">
+  <div class="coach-wrapper">
+    <!-- Header Section -->
+    <div class="coach-header">
+      <div class="header-content">
+        <div class="header-icon-wrapper">
+          <svg class="header-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">Virtual Coach</h1>
+          <p class="header-subtitle">Your personal wellness companion</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="coach-layout">
+      <!-- Chat Section -->
+      <div class="chat-section">
+        <div class="chat-card">
+          <div class="chat-header">
+            <div class="chat-header-content">
+              <div class="chat-header-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="chat-title">Conversation</h3>
+                <p class="chat-subtitle">Chat with your virtual coach</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Messages Container -->
+          <div class="messages-container">
+            <div *ngIf="messages.length === 0" class="empty-messages">
+              <div class="empty-messages-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+              <p class="empty-messages-text">Start a conversation with your coach</p>
+            </div>
+
+            <div *ngFor="let message of messages" class="message-wrapper" [ngClass]="message.type === 'advice' && !message.emotionContext ? 'message-user' : 'message-coach'">
+              <div class="message-bubble" [ngClass]="message.type === 'advice' && !message.emotionContext ? 'message-bubble-user' : 'message-bubble-coach'">
+                <p class="message-content">{{ message.content }}</p>
+                <span class="message-time">{{ message.timestamp | date:'HH:mm' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Section -->
+          <div class="chat-input-section">
+            <div class="chat-input-wrapper">
+              <input
+                type="text"
+                [(ngModel)]="userMessage"
+                (keyup.enter)="sendMessage()"
+                placeholder="Type your message here..."
+                class="chat-input"
+              />
+              <button
+                (click)="sendMessage()"
+                [disabled]="!userMessage.trim()"
+                class="chat-send-button"
+              >
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Section -->
+      <div class="sidebar-section">
+        <!-- Daily Affirmation Card -->
+        <div class="affirmation-card">
+          <div class="affirmation-header">
+            <div class="affirmation-header-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <h3 class="affirmation-title">Daily Affirmation</h3>
+          </div>
+
+          <div *ngIf="currentAffirmation" class="affirmation-content">
+            <div class="affirmation-quote-icon">
+              <svg fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.608l.996 2.951c-3.482 1.313-5.996 4.053-5.996 7.848 0 2.857 1.58 4.473 4.58 5.833l-1.563 1.255zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.608l.996 2.951c-3.481 1.313-5.996 4.053-5.996 7.848 0 2.857 1.58 4.473 4.58 5.833l-1.58 1.255z"/>
+              </svg>
+            </div>
+            <p class="affirmation-text">"{{ currentAffirmation.text }}"</p>
+          </div>
+
+          <button
+            (click)="loadAffirmation()"
+            class="affirmation-button"
+          >
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            New Affirmation
+          </button>
+        </div>
+
+        <!-- Suggested Activities Card -->
+        <div class="activities-card">
+          <div class="activities-header">
+            <div class="activities-header-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+            </div>
+            <h3 class="activities-title">Suggested Activities</h3>
+          </div>
+
+          <div class="activities-list">
+            <div *ngFor="let activity of suggestedActivities" class="activity-item">
+              <div class="activity-header">
+                <div class="activity-icon-wrapper">
+                  <ng-container [ngSwitch]="getCategoryIcon(activity.category)">
+                    <svg *ngSwitchCase="'meditation'" class="activity-icon activity-icon-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    <svg *ngSwitchCase="'breathing'" class="activity-icon activity-icon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                    </svg>
+                    <svg *ngSwitchCase="'exercise'" class="activity-icon activity-icon-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <svg *ngSwitchCase="'creative'" class="activity-icon activity-icon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                    </svg>
+                    <svg *ngSwitchCase="'social'" class="activity-icon activity-icon-indigo" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <svg *ngSwitchDefault class="activity-icon activity-icon-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                    </svg>
+                  </ng-container>
+                </div>
+                <div class="activity-info">
+                  <h4 class="activity-title">{{ activity.title }}</h4>
+                  <span class="activity-difficulty" [ngClass]="'difficulty-' + activity.difficulty">
+                    {{ activity.difficulty === 'easy' ? 'Easy' : activity.difficulty === 'medium' ? 'Medium' : 'Hard' }}
+                  </span>
+                </div>
+              </div>
+              <p class="activity-description">{{ activity.description }}</p>
+              <div class="activity-footer">
+                <svg class="activity-duration-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="activity-duration">{{ activity.duration }} minutes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

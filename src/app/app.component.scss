@@ -1,0 +1,332 @@
+.animated-background {
+  position: relative;
+  overflow: hidden;
+  background: #1a1a2e;
+  min-height: 100vh;
+}
+
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Floating Shapes Animation */
+.floating-shapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 20s infinite ease-in-out;
+}
+
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: #6366f1;
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+
+.shape-2 {
+  width: 200px;
+  height: 200px;
+  background: #8b5cf6;
+  top: 60%;
+  left: 80%;
+  animation-delay: 2s;
+  animation-duration: 30s;
+  border-radius: 20% 50% 20% 50%;
+}
+
+.shape-3 {
+  width: 250px;
+  height: 250px;
+  background: #ec4899;
+  top: 30%;
+  left: 70%;
+  animation-delay: 4s;
+  animation-duration: 35s;
+  border-radius: 50% 20% 50% 20%;
+}
+
+.shape-4 {
+  width: 180px;
+  height: 180px;
+  background: #6366f1;
+  top: 80%;
+  left: 20%;
+  animation-delay: 1s;
+  animation-duration: 28s;
+  border-radius: 30%;
+}
+
+.shape-5 {
+  width: 220px;
+  height: 220px;
+  background: #8b5cf6;
+  top: 15%;
+  left: 50%;
+  animation-delay: 3s;
+  animation-duration: 32s;
+  border-radius: 40% 60% 40% 60%;
+}
+
+.shape-6 {
+  width: 160px;
+  height: 160px;
+  background: #ec4899;
+  top: 50%;
+  left: 10%;
+  animation-delay: 5s;
+  animation-duration: 27s;
+  border-radius: 50%;
+}
+
+.shape-7 {
+  width: 280px;
+  height: 280px;
+  background: #6366f1;
+  top: 70%;
+  left: 60%;
+  animation-delay: 2.5s;
+  animation-duration: 33s;
+  border-radius: 25% 75% 25% 75%;
+}
+
+.shape-8 {
+  width: 190px;
+  height: 190px;
+  background: #8b5cf6;
+  top: 5%;
+  left: 30%;
+  animation-delay: 4.5s;
+  animation-duration: 29s;
+  border-radius: 60% 40% 60% 40%;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(50px, -50px) rotate(90deg) scale(1.1);
+  }
+  50% {
+    transform: translate(-30px, 30px) rotate(180deg) scale(0.9);
+  }
+  75% {
+    transform: translate(40px, 40px) rotate(270deg) scale(1.05);
+  }
+}
+
+/* Particles Animation */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ec4899;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: particleFloat 15s infinite ease-in-out;
+}
+
+.particle:nth-child(odd) {
+  background: #6366f1;
+  animation-duration: 20s;
+}
+
+.particle:nth-child(3n) {
+  background: #8b5cf6;
+  animation-duration: 18s;
+  width: 6px;
+  height: 6px;
+}
+
+.particle:nth-child(4n) {
+  animation-duration: 22s;
+  width: 3px;
+  height: 3px;
+}
+
+/* Predefined positions for particles - distributed across the screen */
+.particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 25%; top: 45%; animation-delay: 0.5s; }
+.particle:nth-child(3) { left: 40%; top: 15%; animation-delay: 1s; }
+.particle:nth-child(4) { left: 55%; top: 60%; animation-delay: 1.5s; }
+.particle:nth-child(5) { left: 70%; top: 30%; animation-delay: 2s; }
+.particle:nth-child(6) { left: 85%; top: 50%; animation-delay: 2.5s; }
+.particle:nth-child(7) { left: 15%; top: 70%; animation-delay: 3s; }
+.particle:nth-child(8) { left: 30%; top: 10%; animation-delay: 3.5s; }
+.particle:nth-child(9) { left: 45%; top: 80%; animation-delay: 4s; }
+.particle:nth-child(10) { left: 60%; top: 25%; animation-delay: 4.5s; }
+.particle:nth-child(11) { left: 75%; top: 65%; animation-delay: 5s; }
+.particle:nth-child(12) { left: 20%; top: 35%; animation-delay: 5.5s; }
+.particle:nth-child(13) { left: 35%; top: 75%; animation-delay: 6s; }
+.particle:nth-child(14) { left: 50%; top: 5%; animation-delay: 6.5s; }
+.particle:nth-child(15) { left: 65%; top: 55%; animation-delay: 7s; }
+.particle:nth-child(16) { left: 80%; top: 15%; animation-delay: 7.5s; }
+.particle:nth-child(17) { left: 5%; top: 40%; animation-delay: 8s; }
+.particle:nth-child(18) { left: 90%; top: 70%; animation-delay: 8.5s; }
+.particle:nth-child(19) { left: 12%; top: 85%; animation-delay: 9s; }
+.particle:nth-child(20) { left: 28%; top: 55%; animation-delay: 9.5s; }
+.particle:nth-child(21) { left: 42%; top: 35%; animation-delay: 10s; }
+.particle:nth-child(22) { left: 58%; top: 75%; animation-delay: 10.5s; }
+.particle:nth-child(23) { left: 72%; top: 20%; animation-delay: 11s; }
+.particle:nth-child(24) { left: 88%; top: 45%; animation-delay: 11.5s; }
+.particle:nth-child(25) { left: 8%; top: 60%; animation-delay: 12s; }
+.particle:nth-child(26) { left: 22%; top: 25%; animation-delay: 12.5s; }
+.particle:nth-child(27) { left: 38%; top: 90%; animation-delay: 13s; }
+.particle:nth-child(28) { left: 52%; top: 40%; animation-delay: 13.5s; }
+.particle:nth-child(29) { left: 68%; top: 10%; animation-delay: 14s; }
+.particle:nth-child(30) { left: 82%; top: 80%; animation-delay: 14.5s; }
+.particle:nth-child(31) { left: 18%; top: 50%; animation-delay: 15s; }
+.particle:nth-child(32) { left: 32%; top: 30%; animation-delay: 15.5s; }
+.particle:nth-child(33) { left: 48%; top: 65%; animation-delay: 16s; }
+.particle:nth-child(34) { left: 62%; top: 5%; animation-delay: 16.5s; }
+.particle:nth-child(35) { left: 78%; top: 85%; animation-delay: 17s; }
+.particle:nth-child(36) { left: 14%; top: 15%; animation-delay: 17.5s; }
+.particle:nth-child(37) { left: 26%; top: 95%; animation-delay: 18s; }
+.particle:nth-child(38) { left: 44%; top: 50%; animation-delay: 18.5s; }
+.particle:nth-child(39) { left: 56%; top: 90%; animation-delay: 19s; }
+.particle:nth-child(40) { left: 74%; top: 40%; animation-delay: 19.5s; }
+.particle:nth-child(41) { left: 6%; top: 75%; animation-delay: 0.2s; }
+.particle:nth-child(42) { left: 16%; top: 5%; animation-delay: 0.7s; }
+.particle:nth-child(43) { left: 36%; top: 60%; animation-delay: 1.2s; }
+.particle:nth-child(44) { left: 46%; top: 20%; animation-delay: 1.7s; }
+.particle:nth-child(45) { left: 64%; top: 95%; animation-delay: 2.2s; }
+.particle:nth-child(46) { left: 86%; top: 35%; animation-delay: 2.7s; }
+.particle:nth-child(47) { left: 24%; top: 80%; animation-delay: 3.2s; }
+.particle:nth-child(48) { left: 34%; top: 25%; animation-delay: 3.7s; }
+.particle:nth-child(49) { left: 54%; top: 55%; animation-delay: 4.2s; }
+.particle:nth-child(50) { left: 66%; top: 85%; animation-delay: 4.7s; }
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(30px, -40px) scale(1.2);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-20px, 30px) scale(0.8);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(25px, 25px) scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+/* Geometric Pattern */
+.geometric-pattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  opacity: 0.08;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 35px,
+      #6366f1 35px,
+      #6366f1 70px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 35px,
+      #8b5cf6 35px,
+      #8b5cf6 70px
+    );
+  animation: patternMove 30s linear infinite;
+}
+
+@keyframes patternMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(70px, 70px);
+  }
+}
+
+/* Additional animated lines */
+.geometric-pattern::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(90deg, transparent 0%, #ec4899 50%, transparent 100%);
+  opacity: 0.05;
+  animation: lineSweep 8s ease-in-out infinite;
+}
+
+@keyframes lineSweep {
+  0%, 100% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+}
+
+.geometric-pattern::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(0deg, transparent 0%, #6366f1 50%, transparent 100%);
+  opacity: 0.05;
+  animation: lineSweepVertical 10s ease-in-out infinite;
+}
+
+@keyframes lineSweepVertical {
+  0%, 100% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(100%);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .shape {
+    width: 150px !important;
+    height: 150px !important;
+  }
+  
+  .shape-1, .shape-7 {
+    width: 200px !important;
+    height: 200px !important;
+  }
+}
+

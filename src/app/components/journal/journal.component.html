@@ -1,0 +1,192 @@
+<div class="journal-container">
+  <div class="journal-wrapper">
+    <!-- Header Section -->
+    <div class="journal-header">
+      <div class="header-content">
+        <div class="header-icon-wrapper">
+          <svg class="header-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">My Emotional Journal</h1>
+          <p class="header-subtitle">Express your thoughts and feelings</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Entry Form -->
+    <div class="entry-form-card">
+      <div class="form-header">
+        <h3 class="form-title">New Entry</h3>
+        <p class="form-subtitle">Capture your thoughts and emotions</p>
+      </div>
+      
+      <div class="form-content">
+        <div class="form-group">
+          <label class="form-label">
+            <svg class="form-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Date
+          </label>
+          <input
+            type="date"
+            [(ngModel)]="selectedDate"
+            class="form-input"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <svg class="form-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            How are you feeling today?
+          </label>
+          <textarea
+            [(ngModel)]="newEntryContent"
+            rows="8"
+            placeholder="Write your thoughts, emotions, concerns, or anything that's on your mind..."
+            class="form-textarea"
+          ></textarea>
+        </div>
+
+        <button
+          (click)="saveEntry()"
+          [disabled]="!newEntryContent.trim()"
+          class="form-button"
+        >
+          <svg class="button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+          </svg>
+          Save and Analyze
+        </button>
+      </div>
+    </div>
+
+    <!-- Analyzing State -->
+    <div *ngIf="analyzing" class="analyzing-card">
+      <div class="analyzing-content">
+        <div class="analyzing-spinner"></div>
+        <div>
+          <p class="analyzing-title">Analyzing your emotions...</p>
+          <p class="analyzing-subtitle">Please wait while we process your entry</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entries List -->
+    <div class="entries-section">
+      <div class="entries-header">
+        <h2 class="entries-title">My Entries</h2>
+        <p class="entries-subtitle">Your journal history</p>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="loading$ | async" class="loading-state">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading your entries...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!(loading$ | async) && (entries$ | async)?.length === 0" class="empty-state">
+        <div class="empty-state-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </div>
+        <h3 class="empty-state-title">No entries yet</h3>
+        <p class="empty-state-text">Start writing your first entry above to begin your journey!</p>
+      </div>
+
+      <!-- Entries List -->
+      <div *ngIf="!(loading$ | async)" class="entries-list">
+        <div *ngFor="let entry of entries$ | async" class="entry-card">
+          <div class="entry-header">
+            <div class="entry-date-info">
+              <svg class="entry-date-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="entry-date">{{ entry.date | date:'dd MMM yyyy' }}</span>
+              <span class="entry-time">{{ entry.date | date:'HH:mm' }}</span>
+            </div>
+            <button
+              (click)="deleteEntry(entry.id)"
+              class="entry-delete-button"
+              title="Delete entry"
+            >
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="entry-content">
+            <p class="entry-text">{{ entry.content }}</p>
+          </div>
+
+          <!-- Emotional Analysis -->
+          <div *ngIf="entry.emotionAnalysis" class="emotion-analysis">
+            <div class="emotion-analysis-header">
+              <div class="emotion-analysis-title-wrapper">
+                <svg class="emotion-analysis-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <h4 class="emotion-analysis-title">Emotional Analysis</h4>
+              </div>
+              <span class="sentiment-badge" [ngClass]="'sentiment-' + entry.emotionAnalysis.sentiment">
+                <ng-container [ngSwitch]="entry.emotionAnalysis.sentiment">
+                  <svg *ngSwitchCase="'positive'" class="sentiment-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <svg *ngSwitchCase="'negative'" class="sentiment-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <svg *ngSwitchDefault class="sentiment-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                  </svg>
+                </ng-container>
+                {{ entry.emotionAnalysis.sentiment | titlecase }}
+              </span>
+            </div>
+
+            <div class="emotion-tags">
+              <span
+                *ngFor="let emotion of entry.emotionAnalysis.emotions.slice(0, 3)"
+                class="emotion-tag"
+                [ngClass]="'emotion-tag-' + emotion.type"
+              >
+                {{ emotionUtils.getEmotionLabel(emotion.type) }}
+                <span class="emotion-intensity">{{ emotion.intensity }}%</span>
+              </span>
+            </div>
+
+            <div class="emotion-details">
+              <div class="emotion-detail-item">
+                <span class="emotion-detail-label">Emotional Score</span>
+                <span class="emotion-detail-value">{{ entry.emotionAnalysis.score }}/100</span>
+              </div>
+              <div *ngIf="entry.emotionAnalysis.keywords.length > 0" class="emotion-detail-item">
+                <span class="emotion-detail-label">Keywords</span>
+                <span class="emotion-detail-keywords">{{ entry.emotionAnalysis.keywords.join(', ') }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analyze Button -->
+          <button
+            *ngIf="!entry.emotionAnalysis"
+            (click)="analyzeEntry(entry.id)"
+            class="analyze-button"
+          >
+            <svg class="analyze-button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            Analyze Emotions
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

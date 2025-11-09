@@ -1,0 +1,133 @@
+<div class="library-container">
+  <div class="library-wrapper">
+    <!-- Header Section -->
+    <div class="library-header">
+      <div class="header-content">
+        <div class="header-icon-wrapper">
+          <svg class="header-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">Library</h1>
+          <p class="header-subtitle">Explore your resources and content</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="library-filters">
+      <div class="search-wrapper">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            (input)="searchItems()"
+            placeholder="Search in the library..."
+            class="search-input"
+          />
+          <button
+            *ngIf="searchQuery"
+            (click)="searchQuery = ''; searchItems()"
+            class="clear-search-button"
+          >
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="category-filters">
+        <button
+          *ngFor="let category of categories"
+          (click)="filterByCategory(category)"
+          [class.active]="selectedCategory === category"
+          class="category-button"
+        >
+          {{ category === 'all' ? 'All' : category === 'articles' ? 'Articles' : category === 'videos' ? 'Videos' : category === 'audio' ? 'Audio' : category === 'books' ? 'Books' : 'Courses' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Library Items Grid -->
+    <div class="library-content">
+      <div *ngIf="filteredItems.length === 0" class="empty-library">
+        <div class="empty-library-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <h3 class="empty-library-title">No content found</h3>
+        <p class="empty-library-text">Try modifying your search filters</p>
+      </div>
+
+      <div class="library-grid">
+        <div *ngFor="let item of filteredItems" class="library-item">
+          <div class="library-item-header">
+            <div class="library-item-icon" [style.background-color]="getTypeColor(item.type) + '15'" [style.border-color]="getTypeColor(item.type) + '30'">
+              <ng-container [ngSwitch]="getTypeIcon(item.type)">
+                <svg *ngSwitchCase="'article'" fill="none" stroke="currentColor" viewBox="0 0 24 24" [style.color]="getTypeColor(item.type)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <svg *ngSwitchCase="'video'" fill="none" stroke="currentColor" viewBox="0 0 24 24" [style.color]="getTypeColor(item.type)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <svg *ngSwitchCase="'audio'" fill="none" stroke="currentColor" viewBox="0 0 24 24" [style.color]="getTypeColor(item.type)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+                <svg *ngSwitchCase="'book'" fill="none" stroke="currentColor" viewBox="0 0 24 24" [style.color]="getTypeColor(item.type)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <svg *ngSwitchCase="'course'" fill="none" stroke="currentColor" viewBox="0 0 24 24" [style.color]="getTypeColor(item.type)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <svg *ngSwitchDefault fill="none" stroke="currentColor" viewBox="0 0 24 24" [style.color]="getTypeColor(item.type)">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </ng-container>
+            </div>
+            <button
+              (click)="toggleFavorite(item)"
+              class="favorite-button"
+              [class.favorite-active]="item.isFavorite"
+            >
+              <svg fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="library-item-content">
+            <h3 class="library-item-title">{{ item.title }}</h3>
+            <p class="library-item-description">{{ item.description }}</p>
+
+            <div class="library-item-meta">
+              <div class="library-item-meta-item" *ngIf="item.author">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span>{{ item.author }}</span>
+              </div>
+              <div class="library-item-meta-item" *ngIf="item.duration">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{ formatDuration(item.duration) }}</span>
+              </div>
+              <div class="library-item-meta-item">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>{{ getTimeAgo(item.dateAdded) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

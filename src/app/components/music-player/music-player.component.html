@@ -1,0 +1,96 @@
+<div class="music-player-container" *ngIf="currentTrack || isPlaying">
+  <div class="music-player-card">
+    <!-- Header -->
+    <div class="player-header">
+      <div class="player-header-content">
+        <div class="player-icon-wrapper">
+          <svg class="player-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <div class="player-header-text">
+          <h3 class="player-title">Music Player</h3>
+          <p class="player-subtitle">Now Playing</p>
+        </div>
+      </div>
+      <button
+        (click)="stop()"
+        class="player-close-button"
+        title="Close Player"
+      >
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Track Info -->
+    <div *ngIf="currentTrack" class="track-info">
+      <div class="track-artwork">
+        <svg class="track-artwork-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+        </svg>
+      </div>
+      <div class="track-details">
+        <h4 class="track-title">{{ currentTrack.title }}</h4>
+        <p class="track-artist">{{ currentTrack.artist }}</p>
+      </div>
+    </div>
+
+    <div *ngIf="!currentTrack" class="no-track">
+      <div class="no-track-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+        </svg>
+      </div>
+      <p class="no-track-text">No music playing</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="player-controls">
+      <button
+        (click)="togglePlayPause()"
+        [disabled]="!currentTrack"
+        class="play-pause-button"
+        [ngClass]="{'is-playing': isPlaying}"
+      >
+        <ng-container *ngIf="isPlaying; else playIcon">
+          <svg class="control-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="control-text">Pause</span>
+        </ng-container>
+        <ng-template #playIcon>
+          <svg class="control-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="control-text">Play</span>
+        </ng-template>
+      </button>
+    </div>
+
+    <!-- Volume Control -->
+    <div class="volume-control">
+      <div class="volume-header">
+        <svg class="volume-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <span class="volume-label">Volume</span>
+        <span class="volume-value">{{ volume }}%</span>
+      </div>
+      <div class="volume-slider-wrapper">
+        <input
+          id="volume-slider"
+          type="range"
+          min="0"
+          max="100"
+          [value]="volume"
+          (input)="setVolume(+$any($event.target).value)"
+          class="volume-slider"
+          aria-label="Volume"
+        />
+      </div>
+    </div>
+  </div>
+</div>

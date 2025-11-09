@@ -1,0 +1,58 @@
+<nav class="navbar-container">
+  <div class="navbar-content">
+    <!-- Logo Section -->
+    <div class="logo-section" (click)="navigateTo('/journal')">
+      <div class="logo-wrapper">
+        <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#9333ea" stroke-width="3" fill="none"/>
+          <circle cx="32" cy="32" r="18" stroke="#9333ea" stroke-width="2" fill="none" opacity="0.6"/>
+          <circle cx="32" cy="32" r="8" fill="#9333ea"/>
+          <path d="M32 20 L32 28 M32 36 L32 44 M20 32 L28 32 M36 32 L44 32" stroke="#9333ea" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">CalmaAI</span>
+        <span class="logo-tagline">Wellness & Serenity</span>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="nav-links">
+      <button
+        (click)="navigateTo('/journal')"
+        [class.active]="isActive('/journal')"
+        class="nav-button"
+      >
+        <span class="nav-text">New Chat</span>
+      </button>
+      <button
+        (click)="navigateTo('/coach')"
+        [class.active]="isActive('/coach')"
+        class="nav-button"
+      >
+        <span class="nav-text">Coach</span>
+      </button>
+      <button
+        (click)="navigateTo('/chat-search')"
+        [class.active]="isActive('/chat-search')"
+        class="nav-button"
+      >
+        <span class="nav-text">Search Chats</span>
+      </button>
+      <button
+        (click)="navigateTo('/library')"
+        [class.active]="isActive('/library')"
+        class="nav-button"
+      >
+        <span class="nav-text">Library</span>
+      </button>
+      <button
+        (click)="navigateTo('/pricing')"
+        [class.active]="isActive('/pricing')"
+        class="nav-button"
+      >
+        <span class="nav-text">Pricing</span>
+      </button>
+    </div>
+  </div>
+</nav>

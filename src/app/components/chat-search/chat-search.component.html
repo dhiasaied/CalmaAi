@@ -1,0 +1,125 @@
+<div class="chat-search-container">
+  <div class="chat-search-wrapper">
+    <!-- Header Section -->
+    <div class="chat-search-header">
+      <div class="header-content">
+        <div class="header-icon-wrapper">
+          <svg class="header-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">Search Chats</h1>
+          <p class="header-subtitle">Find and explore your conversations</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-search-layout">
+      <!-- Search and Chat List Section -->
+      <div class="chat-list-section">
+        <div class="chat-list-card">
+          <!-- Search Bar -->
+          <div class="search-bar-wrapper">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                (input)="searchChats()"
+                placeholder="Search for a chat..."
+                class="search-input"
+              />
+              <button
+                *ngIf="searchQuery"
+                (click)="searchQuery = ''; searchChats()"
+                class="clear-search-button"
+              >
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chat List -->
+          <div class="chat-list">
+            <div *ngIf="filteredChats.length === 0" class="empty-chats">
+              <div class="empty-chats-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+              <p class="empty-chats-text">No chats found</p>
+            </div>
+
+            <div
+              *ngFor="let chat of filteredChats"
+              (click)="selectChat(chat)"
+              class="chat-item"
+              [class.chat-item-selected]="selectedChat?.id === chat.id"
+            >
+              <div class="chat-avatar">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              <div class="chat-info">
+                <div class="chat-header-info">
+                  <h3 class="chat-title">{{ chat.title }}</h3>
+                  <span class="chat-time">{{ getTimeAgo(chat.timestamp) }}</span>
+                </div>
+                <div class="chat-footer-info">
+                  <p class="chat-last-message">{{ chat.lastMessage }}</p>
+                  <span *ngIf="chat.unreadCount > 0" class="chat-unread-badge">
+                    {{ chat.unreadCount }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Detail Section -->
+      <div class="chat-detail-section">
+        <div class="chat-detail-card">
+          <div *ngIf="!selectedChat" class="no-chat-selected">
+            <div class="no-chat-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h3 class="no-chat-title">Select a chat</h3>
+            <p class="no-chat-text">Choose a conversation from the list to start</p>
+          </div>
+
+          <div *ngIf="selectedChat" class="chat-detail-content">
+            <div class="chat-detail-header">
+              <div class="chat-detail-avatar">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              <div class="chat-detail-info">
+                <h2 class="chat-detail-title">{{ selectedChat.title }}</h2>
+                <p class="chat-detail-subtitle">Last activity: {{ getTimeAgo(selectedChat.timestamp) }}</p>
+              </div>
+            </div>
+
+            <div class="chat-messages">
+              <div class="message-item message-received">
+                <div class="message-bubble">
+                  <p class="message-text">{{ selectedChat.lastMessage }}</p>
+                  <span class="message-time">{{ selectedChat.timestamp | date:'HH:mm' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
